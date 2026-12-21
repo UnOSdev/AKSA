@@ -1,0 +1,73 @@
+===== val (ONNX model, single crops) =====
+1319 crops, accuracy 98.9%
+
+true \ predicted   animal    human    other
+animal                462        3        3
+human                   4      520        3
+other                   0        2      322
+
+animal  precision  99.1%   recall  98.7%
+human   precision  99.0%   recall  98.7%
+other   precision  98.2%   recall  99.4%
+
+correct, by group              crops    model  size rule
+people used in training          527    98.7%      93.7%
+animals used in training         468    98.7%      70.1%
+warm rocks                       324    99.4%       0.0%
+
+under 10 hot pixels              130    93.8%      51.5%
+10 to 29 hot pixels              416    98.6%      58.9%
+30 hot pixels or more            773    99.9%      66.0%
+
+animal_bull                      166    98.8%      72.9%
+animal_horse                     140    98.6%      62.9%
+animal_rhino                     162    98.8%      73.5%
+person_casual_female              66   100.0%     100.0%
+person_female_visitor             71    98.6%     100.0%
+person_phone_visitor              62    98.4%     100.0%
+person_rescue_randy               67   100.0%      86.6%
+person_rescue_randy_sitting       63    96.8%     100.0%
+person_standing                   64    96.9%      90.6%
+person_survivor_prone             75   100.0%      82.7%
+person_walking                    59    98.3%      91.5%
+warm_rock                        324    99.4%       0.0%
+
+===== test (ONNX model, single crops) =====
+2053 crops, accuracy 98.5%
+
+true \ predicted   animal    human    other
+animal                897       15        4
+human                   8      996        3
+other                   0        0      130
+
+animal  precision  99.1%   recall  97.9%
+human   precision  98.5%   recall  98.9%
+other   precision  94.9%   recall 100.0%
+
+correct, by group              crops    model  size rule
+people used in training          756    99.2%      92.2%
+people never seen                251    98.0%     100.0%
+animals used in training         712    97.9%      68.8%
+animals never seen               204    98.0%      51.0%
+warm rocks                       130   100.0%       0.0%
+
+under 10 hot pixels              269    93.3%      63.6%
+10 to 29 hot pixels              675    99.1%      76.9%
+30 hot pixels or more           1109    99.5%      76.8%
+
+animal_bull                      246    98.8%      68.7%
+animal_horse                     217    97.7%      60.8%
+animal_lion (unseen)             204    98.0%      51.0%
+animal_rhino                     249    97.2%      75.9%
+person_casual_female              95   100.0%     100.0%
+person_female_visitor             92    97.8%     100.0%
+person_kid_sitting (unseen)       71   100.0%     100.0%
+person_nurse (unseen)            106    95.3%     100.0%
+person_phone_visitor              72    98.6%      98.6%
+person_rescue_randy               93   100.0%      78.5%
+person_rescue_randy_sitting       96    99.0%      99.0%
+person_scrubs (unseen)            74   100.0%     100.0%
+person_standing                   94    98.9%      93.6%
+person_survivor_prone            113   100.0%      80.5%
+person_walking                   101    99.0%      91.1%
+warm_rock                        130   100.0%       0.0%
