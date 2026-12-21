@@ -30,7 +30,7 @@ Gazebo Harmonic ──cameras──> gz_camera_bridge ──> perception_node �
 
 ## Build
 ```bash
-git clone <this repository> aksa && cd aksa
+git clone https://github.com/UnOSdev/AKSA aksa && cd aksa
 docker build -f docker/Dockerfile -t aksa .          # about 1 hour the first time
 ```
 The image pins every version the results were measured with: PX4 `0a441d9443` (+ 3 local patches in
