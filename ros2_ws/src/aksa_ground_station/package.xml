@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>aksa_ground_station</name>
+  <version>0.0.0</version>
+  <description>AKSA operator ground station: map, detections and commands for the mission_manager (PyQt5)</description>
+  <maintainer email="ubeyda.alnaccar@std.yildiz.edu.tr">Ubeyda A.</maintainer>
+  <license>AGPL-3.0-only</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>aksa_interfaces</depend>
+  <depend>aksa_core</depend>
+  <exec_depend>ament_index_python</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

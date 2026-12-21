@@ -1,0 +1,29 @@
+{
+  "default": "campus_lawn",
+  "sites": {
+    "campus_lawn": {
+      "label": "South lawn and park of the Davutpasa campus",
+      "home_lat": 41.020372,
+      "home_lon": 28.892584,
+      "home_alt_m": 66.0
+    },
+    "campus_stadium": {
+      "label": "Stadium and the north campus buildings",
+      "home_lat": 41.024257,
+      "home_lon": 28.88958,
+      "home_alt_m": 81.0
+    },
+    "teknopark_slope": {
+      "label": "Green slope east of Yildiz Teknopark",
+      "home_lat": 41.017782,
+      "home_lon": 28.894515,
+      "home_alt_m": 62.0
+    },
+    "north_campus": {
+      "label": "North-west edge of the campus",
+      "home_lat": 41.027818,
+      "home_lon": 28.886147,
+      "home_alt_m": 81.0
+    }
+  }
+}
