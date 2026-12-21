@@ -39,8 +39,8 @@ Gazebo Harmonic, NumPy 1.26 (must stay below 2), onnxruntime 1.23.2.
 
 ## Run
 ```bash
-docker/run.sh ros2 launch aksa_bringup simulation.launch.py                      # everything with windows
-docker/run.sh ros2 launch aksa_bringup simulation.launch.py headless:=true ground_station:=true   # lighter
+bash docker/run.sh ros2 launch aksa_bringup simulation.launch.py                      # everything with windows
+bash docker/run.sh ros2 launch aksa_bringup simulation.launch.py headless:=true ground_station:=true   # lighter
 ```
 The plane takes off by itself, flies the search and reports detections in the ground station window.
 QGroundControl is not needed (a stand-in heartbeat lets PX4 arm; QGC on the host can still connect on UDP 14550).
