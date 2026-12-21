@@ -1,0 +1,16 @@
+# Python packages installed with pip: pip3 install -r requirements.txt
+# When installing anything else, add "-c requirements.txt" so NumPy is not upgraded.
+
+# Keep NumPy below 2: ROS Humble's cv_bridge and Ubuntu 22.04's cv2, matplotlib
+# and scipy are built against NumPy 1.x and fail to import with 2.x.
+# pyulog needs 1.25 or newer. SciPy 1.8 warns about this version but its
+# ndimage, spatial and optimize modules were checked to work.
+numpy>=1.25,<2
+
+# perception_node runs the classifier with this (newest release for Python 3.10).
+onnxruntime==1.23.2
+
+# gcs_heartbeat (started by the launch file) sends MAVLink with this; PX4's setup script installs it too.
+pymavlink==2.4.49
+# Flight-log tools (test_results/tools, coverage); the version all results were computed with.
+pyulog==1.2.4

@@ -1,0 +1,31 @@
+diff --git a/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp b/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp
+index fad09d42e4..176c68ddf7 100644
+--- a/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp
++++ b/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp
+@@ -654,6 +654,14 @@ void FwLateralLongitudinalControl::updateAltitudeAndHeightRate() {
+ 	_long_control_state.altitude_msl = -_local_pos.z + ref_alt; // Altitude AMSL in meters
+ 	_long_control_state.height_rate = -_local_pos.vz;
+ 
++	// The AMSL datum changes when the estimator gets its global origin (0 m before, home altitude after) without
++	// a z reset. Without this, TECS keeps its altitude reference from before and slews to the new altitude at
++	// its climb-rate limit, commanding a descent meanwhile (slow fixed-wing takeoff with a home altitude far from 0).
++	if (fabsf(ref_alt - _ref_alt_used) > 0.01f) {
++		_tecs.handle_alt_step(_long_control_state.altitude_msl, _long_control_state.height_rate);
++		_ref_alt_used = ref_alt;
++	}
++
+ }
+ 
+ void FwLateralLongitudinalControl::updateAttitude() {
+diff --git a/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.hpp b/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.hpp
+index c2ccd9baa0..619054f663 100644
+--- a/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.hpp
++++ b/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.hpp
+@@ -179,6 +179,7 @@ private:
+ 
+ 	hrt_abstime _last_time_loop_ran{};
+ 	uint8_t _z_reset_counter{UINT8_C(0)};
++	float _ref_alt_used{0.f}; // AMSL datum of the last altitude update; a change is an altitude step for TECS
+ 	uint64_t _time_airspeed_last_valid{UINT64_C(0)};
+ 	float _air_density{atmosphere::kAirDensitySeaLevelStandardAtmos};
+ 	// Smooths changes in the altitude tracking error time constant value

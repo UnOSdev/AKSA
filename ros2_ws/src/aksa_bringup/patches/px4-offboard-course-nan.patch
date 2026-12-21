@@ -1,0 +1,12 @@
+diff --git a/src/modules/fw_mode_manager/FixedWingModeManager.cpp b/src/modules/fw_mode_manager/FixedWingModeManager.cpp
+index 15f06556c9..3327d231e3 100644
+--- a/src/modules/fw_mode_manager/FixedWingModeManager.cpp
++++ b/src/modules/fw_mode_manager/FixedWingModeManager.cpp
+@@ -2202,6 +2202,7 @@ FixedWingModeManager::Run()
+ 				_pos_sp_triplet.current.lat = static_cast<double>(NAN);
+ 				_pos_sp_triplet.current.lon = static_cast<double>(NAN);
+ 				_pos_sp_triplet.current.alt = NAN;
++				_pos_sp_triplet.current.course = NAN;
+ 				_pos_sp_triplet.current.gliding_enabled = false;
+ 
+ 				if (PX4_ISFINITE(trajectory_setpoint.position[0]) && PX4_ISFINITE(trajectory_setpoint.position[1])) {

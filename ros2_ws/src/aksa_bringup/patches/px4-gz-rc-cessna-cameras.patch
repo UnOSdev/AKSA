@@ -1,0 +1,132 @@
+diff --git a/models/rc_cessna/model.sdf b/models/rc_cessna/model.sdf
+index edba03b..fb69e60 100644
+--- a/models/rc_cessna/model.sdf
++++ b/models/rc_cessna/model.sdf
+@@ -229,6 +229,95 @@
+       <child>airspeed</child>
+       <parent>base_link</parent>
+     </joint>
++    <!-- AKSA: nadir-pointing RGB + thermal payload. Both sensors share one optical axis and the same
++         horizontal FOV, so thermal pixels map to RGB pixels by a plain resize.
++         Pitch +90 deg turns the camera +x axis toward -z (straight down). -->
++    <!-- AKSA gimbal (spike 2026-12-02): roll joint (about the nose axis) and pitch joint (about the
++         left axis), both driven by the aksa gimbal_controller node through
++         /model/rc_cessna_0/aksa_gimbal_roll and aksa_gimbal_pitch (radians, relative to the body).
++         Zero angles give the old fixed nadir camera. -->
++    <link name="gimbal_roll_link">
++      <pose>0.05 0 -0.30 0 0 0</pose>
++      <inertial>
++        <mass>0.02</mass>
++        <inertia>
++          <ixx>5e-04</ixx><ixy>0</ixy><ixz>0</ixz><iyy>5e-04</iyy><iyz>0</iyz><izz>5e-04</izz>
++        </inertia>
++      </inertial>
++      <gravity>false</gravity>
++    </link>
++    <link name="camera_link">
++      <pose>0.05 0 -0.30 0 1.5707963 0</pose>
++      <inertial>
++        <mass>0.02</mass>
++        <inertia>
++          <ixx>5e-04</ixx>
++          <ixy>0</ixy>
++          <ixz>0</ixz>
++          <iyy>5e-04</iyy>
++          <iyz>0</iyz>
++          <izz>5e-04</izz>
++        </inertia>
++      </inertial>
++      <gravity>false</gravity>
++      <sensor name="rgb_camera" type="camera">
++        <gz_frame_id>camera_link</gz_frame_id>
++        <topic>aksa/rgb/image_raw</topic>
++        <camera>
++          <horizontal_fov>1.396</horizontal_fov>
++          <image>
++            <width>1280</width>
++            <height>960</height>
++            <format>R8G8B8</format>
++          </image>
++          <clip>
++            <near>0.5</near>
++            <far>500</far>
++          </clip>
++        </camera>
++        <always_on>1</always_on>
++        <update_rate>10</update_rate>
++        <visualize>false</visualize>
++      </sensor>
++      <sensor name="thermal_camera" type="thermal">
++        <gz_frame_id>camera_link</gz_frame_id>
++        <topic>aksa/thermal/image_raw</topic>
++        <camera>
++          <horizontal_fov>1.396</horizontal_fov>
++          <image>
++            <width>640</width>
++            <height>480</height>
++            <format>L16</format>
++          </image>
++          <clip>
++            <near>0.5</near>
++            <far>500</far>
++          </clip>
++        </camera>
++        <always_on>1</always_on>
++        <update_rate>10</update_rate>
++        <visualize>false</visualize>
++      </sensor>
++    </link>
++    <joint name='gimbal_roll_joint' type='revolute'>
++      <child>gimbal_roll_link</child>
++      <parent>base_link</parent>
++      <axis>
++        <xyz>1 0 0</xyz>
++        <limit><lower>-1.2</lower><upper>1.2</upper><effort>5</effort><velocity>6</velocity></limit>
++        <dynamics><damping>0.02</damping></dynamics>
++      </axis>
++    </joint>
++    <joint name='gimbal_pitch_joint' type='revolute'>
++      <child>camera_link</child>
++      <parent>gimbal_roll_link</parent>
++      <!-- camera_link is pitched 90 deg, so the body left axis (y) is its own y axis -->
++      <axis>
++        <xyz>0 1 0</xyz>
++        <limit><lower>-1.2</lower><upper>1.2</upper><effort>5</effort><velocity>6</velocity></limit>
++        <dynamics><damping>0.02</damping></dynamics>
++      </axis>
++    </joint>
+     <link name='rotor_puller'>
+       <pose>0.22 0 0.0 0 1.57079632679 0</pose>
+       <inertial>
+@@ -897,6 +986,31 @@
+       <sub_topic>servo_3</sub_topic>
+       <p_gain>10.0</p_gain>
+     </plugin>
++    <plugin filename="gz-sim-joint-position-controller-system"
++      name="gz::sim::systems::JointPositionController">
++      <joint_name>gimbal_roll_joint</joint_name>
++      <sub_topic>aksa_gimbal_roll</sub_topic>
++      <p_gain>8</p_gain>
++      <i_gain>2</i_gain>
++      <d_gain>0.3</d_gain>
++      <i_max>1</i_max>
++      <i_min>-1</i_min>
++    </plugin>
++    <plugin filename="gz-sim-joint-position-controller-system"
++      name="gz::sim::systems::JointPositionController">
++      <joint_name>gimbal_pitch_joint</joint_name>
++      <sub_topic>aksa_gimbal_pitch</sub_topic>
++      <p_gain>8</p_gain>
++      <i_gain>2</i_gain>
++      <d_gain>0.3</d_gain>
++      <i_max>1</i_max>
++      <i_min>-1</i_min>
++    </plugin>
++    <plugin filename="gz-sim-joint-state-publisher-system"
++      name="gz::sim::systems::JointStatePublisher">
++      <joint_name>gimbal_roll_joint</joint_name>
++      <joint_name>gimbal_pitch_joint</joint_name>
++    </plugin>
+     <plugin filename="gz-sim-multicopter-motor-model-system"
+       name="gz::sim::systems::MulticopterMotorModel">
+       <jointName>rotor_puller_joint</jointName>
