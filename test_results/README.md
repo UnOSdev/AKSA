@@ -85,7 +85,7 @@ assumed a straight pass). The 135 s column is not exactly one pass: Offboard sta
 
 ## 1c. Proposal metrics check
 
-Checked against the proposal form and interim report (`FÇ_Ara_24011937*.pdf`, 2026-12-02): the required metrics are area coverage, human precision/recall, mean ground-station command response time and success rate, and >= 3 scenarios. No other metric is named.
+Checked against the proposal form and interim report: the required metrics are area coverage, human precision/recall, mean ground-station command response time and success rate, and >= 3 scenarios. No other metric is named.
 
 - Ground-station command response time and success rate (FR-07/08): MEASURED 2026-12-17, see `20_command_benchmark/`
   (42 of 42 commands successful through the ground station's link, acknowledgement median 0.8 ms / mean 9.5 ms / max 48 ms).
