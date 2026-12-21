@@ -1,0 +1,14 @@
+flight,scenario,seconds_in_offboard,cov135_any,cov135_within20deg,cov270_any,cov270_within20deg,cov450_any,cov450_within20deg,camera
+A,aksa_forest,399,95.6,92.8,100.0,99.6,100.0,100.0,body
+C,aksa_forest,404,96.8,94.3,100.0,99.7,100.0,100.0,body
+E,aksa_forest,450,97.1,94.2,100.0,99.8,100.0,100.0,body
+Y1,aksa_forest,450,97.2,94.2,100.0,99.8,100.0,100.0,body
+Y2,aksa_forest,450,97.0,94.5,100.0,99.7,100.0,100.0,body
+U1,aksa_forest_unseen,450,97.0,94.2,100.0,99.7,100.0,100.0,body
+M1,aksa_forest_mixed,450,97.0,94.5,100.0,99.7,100.0,100.0,body
+F1,aksa_forest,450,84.4,84.4,100.0,100.0,100.0,100.0,gimbal
+F1,aksa_forest,450,89.4,85.9,100.0,98.9,100.0,100.0,body
+F2,aksa_forest_unseen,450,84.4,84.4,100.0,100.0,100.0,100.0,gimbal
+F2,aksa_forest_unseen,450,89.3,85.4,100.0,98.9,100.0,100.0,body
+F3,aksa_forest_mixed,450,84.5,84.5,100.0,100.0,100.0,100.0,gimbal
+F3,aksa_forest_mixed,450,89.4,85.6,100.0,98.9,100.0,100.0,body

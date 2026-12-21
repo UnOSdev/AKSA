@@ -1,0 +1,11 @@
+== score
+sim 20-321 s, 68 messages
+human visits found: 9 of 9; entities found: 5 of 5
+animal visits found: 19 of 19; entities found: 8 of 8
+tracks: 29, on a real target 29, false 0
+human: labelled 9, correct 9 (precision 100%); of 9 real human tracks 9 labelled correctly
+animal: labelled 20, correct 20 (precision 100%); of 20 real animal tracks 20 labelled correctly
+withdrawn as "other" after being reported: 0, of them near a real target 0
+position error of matched messages: median 1.20 m, p90 2.10 m (68 messages)
+== resources (min available MiB, min free swap MiB, perception RSS MiB max, CPU time)
+3814 3931 267 00:00:47 over 301 s

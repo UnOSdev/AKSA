@@ -1,0 +1,21 @@
+# Versions (2026-12-01); the code of flight U1 was committed afterwards (view drawings enlarged in between)
+== aksa_core  766365a 2026-11-30T22:24:29+00:00 Let PX4 timestamp the planner's messages  [branch coverage-planner]
+== aksa_bringup  2d8db07 2026-12-01T16:32:13+00:00 Show the perception views in RViz  [branch sim-world-cameras]
+== aksa_interfaces  ccfc41c 2026-12-01T15:17:12+00:00 Describe the labels and confidence of the YOLO classifier  [branch master]
+== aksa_perception  b4f7821 2026-12-01T16:32:13+00:00 Show detections and hot spots in two camera views  [branch master]
+== PX4  v1.18.0-beta1-495-g0a441d9443  (local patches: aksa_bringup/patches)
+== Gazebo 8.15.0   ROS 2 humble   Python 3.10.12
+numpy                                1.26.4
+onnxruntime                          1.23.2
+Pillow                               9.0.1
+pymavlink                            2.4.49
+pyulog                               1.2.4
+training (Colab): ultralytics 8.4.224, yolo26n-cls.pt, imgsz 128
+
+# Added 2026-12-02 (flight M1, scenario 3, and coverage.py)
+== aksa_core 766365a  aksa_bringup 2d8db07 (+ UNCOMMITTED worlds/aksa_forest_mixed.{sdf,scenario.json,terrain.json})  aksa_interfaces ccfc41c  aksa_perception b4f7821
+== Scenario commands (aksa_bringup/tools/generate_forest_world.py; the world name inside the SDF is always aksa_forest):
+   aksa_forest         defaults (seed 1)
+   aksa_forest_unseen  --seed 2 --human-models person_nurse person_scrubs person_kid_sitting
+   aksa_forest_mixed   --seed 3 --humans 6 --animals 10 --human-models person_survivor_prone person_nurse person_phone_visitor person_kid_sitting person_walking person_scrubs
+   Ground truth of all three: scenarios/*.scenario.json
